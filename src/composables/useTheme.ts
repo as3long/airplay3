@@ -3,6 +3,7 @@ import type { SkinColors } from '@/types/skin'
 
 interface Theme {
   name: string
+  label: string
   colors: SkinColors
 }
 
@@ -10,82 +11,102 @@ function cssVarName(key: string): string {
   return key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)
 }
 
-const ORANGE_THEME: Theme = {
-  name: 'orange',
+/**
+ * Amber — warm, luxurious dark theme
+ * Inspired by studio monitor environments and high-end audio gear
+ */
+const AMBER_THEME: Theme = {
+  name: 'amber',
+  label: 'Amber',
   colors: {
-    accent: '#e86a2e',
-    accentHover: '#ff7a3d',
-    accentBg: 'rgba(232, 106, 46, 0.15)',
-    bgMain: 'rgba(15, 15, 22, 0.9)',
-    bgTitlebar: 'rgba(15, 15, 22, 0.7)',
-    bgPanel: 'rgba(255, 255, 255, 0.04)',
-    textPrimary: '#ccc',
-    textSecondary: '#888',
-    textTertiary: '#555',
-    border: 'rgba(255, 255, 255, 0.1)',
+    accent: '#d4915e',
+    accentHover: '#e8a56f',
+    accentBg: 'rgba(212, 145, 94, 0.12)',
+    bgMain: '#0e0c0b',
+    bgTitlebar: 'rgba(14, 12, 11, 0.85)',
+    bgPanel: 'rgba(255, 255, 255, 0.03)',
+    textPrimary: '#c8beb4',
+    textSecondary: '#7a706a',
+    textTertiary: '#4a4440',
+    border: 'rgba(255, 255, 255, 0.06)',
   },
 }
 
-const CYAN_THEME: Theme = {
-  name: 'cyan',
+/**
+ * Jade — cool, calm, collected
+ * Deep forest greens with mint accents
+ */
+const JADE_THEME: Theme = {
+  name: 'jade',
+  label: 'Jade',
   colors: {
-    accent: '#00bcd4',
-    accentHover: '#26c6da',
-    accentBg: 'rgba(0, 188, 212, 0.15)',
-    bgMain: 'rgba(12, 18, 28, 0.9)',
-    bgTitlebar: 'rgba(12, 18, 28, 0.7)',
-    bgPanel: 'rgba(255, 255, 255, 0.04)',
-    textPrimary: '#e0e0e0',
-    textSecondary: '#9e9e9e',
-    textTertiary: '#616161',
-    border: 'rgba(255, 255, 255, 0.08)',
+    accent: '#6bba8a',
+    accentHover: '#82d4a1',
+    accentBg: 'rgba(107, 186, 138, 0.12)',
+    bgMain: '#0a0e0c',
+    bgTitlebar: 'rgba(10, 14, 12, 0.85)',
+    bgPanel: 'rgba(255, 255, 255, 0.03)',
+    textPrimary: '#b8c8be',
+    textSecondary: '#6a7a70',
+    textTertiary: '#404a44',
+    border: 'rgba(255, 255, 255, 0.06)',
   },
 }
 
-const GREEN_THEME: Theme = {
-  name: 'green',
+/**
+ * Dusk — violet/indigo twilight mood
+ * Deep purple-blue with soft lavender accents
+ */
+const DUSK_THEME: Theme = {
+  name: 'dusk',
+  label: 'Dusk',
   colors: {
-    accent: '#4caf50',
-    accentHover: '#66bb6a',
-    accentBg: 'rgba(76, 175, 80, 0.15)',
-    bgMain: 'rgba(13, 20, 15, 0.93)',
-    bgTitlebar: 'rgba(13, 20, 15, 0.7)',
-    bgPanel: 'rgba(255, 255, 255, 0.04)',
-    textPrimary: '#d0d0d0',
-    textSecondary: '#9e9e9e',
-    textTertiary: '#616161',
-    border: 'rgba(255, 255, 255, 0.08)',
+    accent: '#9b8ec4',
+    accentHover: '#b5a7d8',
+    accentBg: 'rgba(155, 142, 196, 0.12)',
+    bgMain: '#0c0b10',
+    bgTitlebar: 'rgba(12, 11, 16, 0.85)',
+    bgPanel: 'rgba(255, 255, 255, 0.03)',
+    textPrimary: '#c0bcc8',
+    textSecondary: '#706a7a',
+    textTertiary: '#44404a',
+    border: 'rgba(255, 255, 255, 0.06)',
   },
 }
 
-const RED_THEME: Theme = {
-  name: 'red',
+/**
+ * Rose — muted, warm, romantic
+ * Deep wine with dusty rose accents
+ */
+const ROSE_THEME: Theme = {
+  name: 'rose',
+  label: 'Rose',
   colors: {
-    accent: '#e53935',
-    accentHover: '#ef5350',
-    accentBg: 'rgba(229, 57, 53, 0.15)',
-    bgMain: 'rgba(22, 12, 12, 0.93)',
-    bgTitlebar: 'rgba(22, 12, 12, 0.7)',
-    bgPanel: 'rgba(255, 255, 255, 0.04)',
-    textPrimary: '#d0d0d0',
-    textSecondary: '#9e9e9e',
-    textTertiary: '#616161',
-    border: 'rgba(255, 255, 255, 0.08)',
+    accent: '#c4788a',
+    accentHover: '#d8909f',
+    accentBg: 'rgba(196, 120, 138, 0.12)',
+    bgMain: '#0e0b0c',
+    bgTitlebar: 'rgba(14, 11, 12, 0.85)',
+    bgPanel: 'rgba(255, 255, 255, 0.03)',
+    textPrimary: '#c8b8be',
+    textSecondary: '#7a6a70',
+    textTertiary: '#4a4044',
+    border: 'rgba(255, 255, 255, 0.06)',
   },
 }
 
 const THEMES: Record<string, Theme> = {
-  orange: ORANGE_THEME,
-  cyan: CYAN_THEME,
-  green: GREEN_THEME,
-  red: RED_THEME,
+  amber: AMBER_THEME,
+  jade: JADE_THEME,
+  dusk: DUSK_THEME,
+  rose: ROSE_THEME,
 }
 
 const STORAGE_KEY = 'airplay3-theme'
 
 export function useTheme() {
-  const currentThemeName = ref<string>(ORANGE_THEME.name)
-  const currentTheme = ref<Theme>(ORANGE_THEME)
+  const currentThemeName = ref<string>(AMBER_THEME.name)
+  const currentTheme = ref<Theme>(AMBER_THEME)
   const themeList = ref(Object.keys(THEMES))
 
   function applyTheme(theme: Theme) {
@@ -113,7 +134,9 @@ export function useTheme() {
 
   function initTheme() {
     const saved = localStorage.getItem(STORAGE_KEY)
-    const theme = saved && THEMES[saved] ? THEMES[saved] : ORANGE_THEME
+    // Migrate old theme names
+    const migrated = saved === 'orange' ? 'amber' : saved === 'cyan' ? 'jade' : saved === 'green' ? 'jade' : saved === 'red' ? 'rose' : saved
+    const theme = migrated && THEMES[migrated] ? THEMES[migrated] : AMBER_THEME
     applyTheme(theme)
   }
 

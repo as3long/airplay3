@@ -51,15 +51,23 @@ function selectPreset(p: typeof presets[0]) {
   <div class="eq-panel panel">
     <div class="eq-header">
       <span class="eq-title">Equalizer</span>
-      <button class="eq-toggle" :class="{ active: eqEnabled }" @click="toggleEnabled">
-        {{ eqEnabled ? 'ON' : 'OFF' }}
-      </button>
+      <div class="eq-header-right">
+        <button class="eq-toggle" :class="{ active: eqEnabled }" @click="toggleEnabled">
+          <span class="toggle-dot"></span>
+          <span>{{ eqEnabled ? 'ON' : 'OFF' }}</span>
+        </button>
+      </div>
     </div>
 
     <div class="eq-bands">
       <div class="eq-band-item" v-for="(label, index) in bandLabels" :key="label">
-        <span class="band-value">{{ eqBands[index] > 0 ? '+' : '' }}{{ eqBands[index] }}</span>
+        <span class="band-value mono" :class="{ positive: eqBands[index] > 0, negative: eqBands[index] < 0 }">
+          {{ eqBands[index] > 0 ? '+' : '' }}{{ eqBands[index] }}
+        </span>
         <div class="band-slider-wrap">
+          <div class="slider-track-vertical">
+            <div class="slider-fill-vertical" :style="{ height: ((eqBands[index] + 12) / 24 * 100) + '%' }"></div>
+          </div>
           <input
             type="range"
             class="eq-slider"
@@ -72,21 +80,23 @@ function selectPreset(p: typeof presets[0]) {
           />
         </div>
         <span class="band-label">{{ label }}</span>
-        <span class="band-unit">Hz</span>
       </div>
     </div>
 
     <div class="eq-scale-bar">
-      <span>+12dB</span>
-      <span>0dB</span>
-      <span>-12dB</span>
+      <span>+12</span>
+      <span>0</span>
+      <span>-12</span>
     </div>
 
     <div class="eq-buttons">
       <button class="eq-btn" @click="resetBands">Reset</button>
       <div class="eq-preset-wrapper">
         <button class="eq-btn preset-btn" @click="showPresets = !showPresets">
-          Presets ▾
+          Presets
+          <svg viewBox="0 0 12 12" width="8" height="8" fill="currentColor">
+            <path d="M2 4l4 4 4-4"/>
+          </svg>
         </button>
         <div v-if="showPresets" class="preset-dropdown">
           <button
@@ -105,7 +115,7 @@ function selectPreset(p: typeof presets[0]) {
 <style scoped>
 .eq-panel {
   margin: 0 12px 12px;
-  padding: 12px;
+  padding: 14px;
   position: relative;
   overflow: visible;
 }
@@ -114,131 +124,183 @@ function selectPreset(p: typeof presets[0]) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .eq-title {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--text-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .eq-toggle {
-  padding: 3px 10px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  color: var(--text-tertiary);
+  font-family: inherit;
   font-size: 10px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.2s;
+}
+
+.toggle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  transition: all 0.2s;
 }
 
 .eq-toggle.active {
   background: var(--accent-bg);
-  border-color: var(--accent);
+  border-color: rgba(255, 255, 255, 0.08);
   color: var(--accent);
+}
+
+.eq-toggle.active .toggle-dot {
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
 }
 
 .eq-bands {
   display: flex;
   justify-content: space-between;
   gap: 0;
-  padding: 0 8px;
+  padding: 0 4px;
 }
 
 .eq-band-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  width: 36px;
+  gap: 6px;
+  width: 32px;
 }
 
 .band-value {
   font-size: 9px;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
   min-height: 14px;
+  transition: color 0.15s;
+}
+
+.band-value.positive {
+  color: var(--accent);
+}
+
+.band-value.negative {
+  color: var(--text-secondary);
 }
 
 .band-slider-wrap {
   display: flex;
   justify-content: center;
+  position: relative;
+}
+
+.slider-track-vertical {
+  position: absolute;
+  width: 3px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.slider-fill-vertical {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  opacity: 0.3;
+  transition: height 0.1s ease;
 }
 
 .eq-slider {
   -webkit-appearance: slider-vertical;
   appearance: slider-vertical;
-  width: 4px;
+  width: 3px;
   height: 100px;
-  background: rgba(255, 255, 255, 0.1);
+  background: transparent;
   outline: none;
   cursor: pointer;
+  position: relative;
+  z-index: 2;
 }
 
 .eq-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 12px;
-  height: 12px;
-  background: var(--accent);
+  width: 10px;
+  height: 10px;
+  background: var(--text-secondary);
   border-radius: 50%;
   cursor: pointer;
-  box-shadow: 0 0 4px var(--accent);
+  transition: all 0.15s;
 }
 
 .eq-slider::-webkit-slider-thumb:hover {
-  background: var(--accent-hover);
+  background: var(--accent);
+  transform: scale(1.2);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
 }
 
 .band-label {
   font-size: 9px;
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
-.band-unit {
-  font-size: 7px;
   color: var(--text-tertiary);
-  margin-top: -2px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .eq-scale-bar {
   display: flex;
   justify-content: space-between;
-  padding: 4px 8px 0;
+  padding: 6px 4px 0;
   font-size: 8px;
   color: var(--text-tertiary);
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
 }
 
 .eq-buttons {
   display: flex;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 12px;
   justify-content: center;
 }
 
 .eq-btn {
-  padding: 4px 12px;
-  height: 24px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  padding: 5px 14px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
   color: var(--text-secondary);
+  font-family: inherit;
   font-size: 10px;
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.15s;
   white-space: nowrap;
 }
 
 .eq-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--text-primary);
 }
 
 .preset-btn {
   display: flex;
   align-items: center;
+  gap: 4px;
 }
 
 .eq-preset-wrapper {
@@ -249,26 +311,30 @@ function selectPreset(p: typeof presets[0]) {
   position: absolute;
   bottom: 100%;
   right: 0;
-  margin-bottom: 4px;
-  background: rgba(30, 30, 40, 0.95);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  margin-bottom: 6px;
+  background: rgba(18, 16, 14, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
   padding: 4px;
-  min-width: 110px;
+  min-width: 120px;
   z-index: 1000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
 }
 
 .preset-dropdown button {
   display: block;
   width: 100%;
-  padding: 5px 10px;
+  padding: 6px 12px;
   background: none;
   border: none;
   color: var(--text-secondary);
-  font-size: 10px;
+  font-family: inherit;
+  font-size: 11px;
   text-align: left;
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: 4px;
+  transition: all 0.1s;
 }
 
 .preset-dropdown button:hover {

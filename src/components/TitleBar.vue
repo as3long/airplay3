@@ -13,6 +13,13 @@ const emit = defineEmits<{
 const playerStore = usePlayerStore()
 const appWindow = getCurrentWindow()
 
+const themeLabels: Record<string, string> = {
+  amber: 'Amber',
+  jade: 'Jade',
+  dusk: 'Dusk',
+  rose: 'Rose',
+}
+
 async function minimize() {
   await appWindow.minimize()
 }
@@ -28,24 +35,43 @@ async function close() {
 
 <template>
   <div class="title-bar" data-tauri-drag-region>
-    <div class="title-text" data-tauri-drag-region>AirPlay3</div>
-    <div class="track-marquee" v-if="playerStore.currentTrack" data-tauri-drag-region>
-      {{ playerStore.currentTrack.title }} — {{ playerStore.currentTrack.artist }}
+    <div class="title-left" data-tauri-drag-region>
+      <span class="title-logo">♫</span>
+      <span class="title-text">AirPlay3</span>
     </div>
+
+    <div class="track-marquee" v-if="playerStore.currentTrack" data-tauri-drag-region>
+      <span class="marquee-title">{{ playerStore.currentTrack.title }}</span>
+      <span class="marquee-sep">·</span>
+      <span class="marquee-artist">{{ playerStore.currentTrack.artist }}</span>
+    </div>
+    <div class="track-marquee idle" v-else data-tauri-drag-region>
+      No track playing
+    </div>
+
     <div class="controls">
-      <button class="theme-btn" @click="emit('toggleTheme')" :title="props.themeName === 'orange' ? 'Switch to Cyan' : 'Switch to Orange'">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
-          <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.39-1-.01-.66.27-1.26.63-1.73.36-.47.58-1.05.58-1.67 0-.83-.67-1.5-1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/>
-        </svg>
+      <button
+        class="theme-btn"
+        @click="emit('toggleTheme')"
+        :title="'Theme: ' + (themeLabels[props.themeName] || props.themeName)"
+      >
+        <span class="theme-dot" :class="props.themeName"></span>
       </button>
       <button class="win-btn" @click="minimize" title="Minimize">
-        <svg viewBox="0 0 12 12" width="10" height="10"><line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.2"/></svg>
+        <svg viewBox="0 0 12 12" width="10" height="10">
+          <line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
       </button>
       <button class="win-btn" @click="toggleMaximize" title="Maximize">
-        <svg viewBox="0 0 12 12" width="10" height="10"><rect x="1.5" y="1.5" width="9" height="9" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+        <svg viewBox="0 0 12 12" width="10" height="10">
+          <rect x="1.5" y="1.5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2" fill="none"/>
+        </svg>
       </button>
       <button class="win-btn close" @click="close" title="Close">
-        <svg viewBox="0 0 12 12" width="10" height="10"><line x1="1" y1="1" x2="11" y2="11" stroke="currentColor" stroke-width="1.2"/><line x1="11" y1="1" x2="1" y2="11" stroke="currentColor" stroke-width="1.2"/></svg>
+        <svg viewBox="0 0 12 12" width="10" height="10">
+          <line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
       </button>
     </div>
   </div>
@@ -53,79 +79,127 @@ async function close() {
 
 <style scoped>
 .title-bar {
-  height: 36px;
+  height: 38px;
   background: var(--bg-titlebar);
   display: flex;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 14px;
   user-select: none;
   -webkit-user-select: none;
   flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+}
+
+.title-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.title-logo {
+  font-size: 14px;
+  color: var(--accent);
+  line-height: 1;
 }
 
 .title-text {
   font-weight: 600;
   font-size: 12px;
   color: var(--accent);
-  margin-right: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .track-marquee {
   flex: 1;
   font-size: 11px;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding: 0 16px;
+}
+
+.track-marquee.idle {
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+
+.marquee-title {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.marquee-sep {
+  margin: 0 6px;
+  color: var(--text-tertiary);
+}
+
+.marquee-artist {
+  color: var(--text-secondary);
 }
 
 .controls {
   display: flex;
-  gap: 2px;
+  gap: 1px;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .theme-btn {
-  width: 24px;
-  height: 24px;
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 4px;
-  transition: all 0.15s;
-}
-
-.theme-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--accent);
-}
-
-.win-btn {
   width: 28px;
   height: 28px;
   border: none;
   background: transparent;
-  color: var(--text-secondary);
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-right: 6px;
+  transition: background 0.15s;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.theme-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.theme-dot.amber { background: #d4915e; }
+.theme-dot.jade { background: #6bba8a; }
+.theme-dot.dusk { background: #9b8ec4; }
+.theme-dot.rose { background: #c4788a; }
+
+.win-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
 }
 
 .win-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
 }
 
 .win-btn.close:hover {
-  background: rgba(232, 106, 46, 0.8);
+  background: rgba(200, 60, 60, 0.7);
   color: #fff;
 }
 </style>

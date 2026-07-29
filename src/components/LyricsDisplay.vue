@@ -61,7 +61,7 @@ function scrollToCurrent() {
     <div class="lyrics-container" ref="containerRef">
       <div v-if="loading" class="lyrics-loading">
         <div class="spinner"></div>
-        <span>Fetching lyrics...</span>
+        <span>Fetching lyrics…</span>
       </div>
       <template v-else-if="lyricsEngine.lyrics.value.length > 0">
         <div
@@ -78,7 +78,7 @@ function scrollToCurrent() {
       </template>
       <div v-else class="lyrics-empty">
         <div class="empty-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
             <path d="M9 18V5l12-2v13"/>
             <circle cx="6" cy="18" r="3"/>
             <circle cx="18" cy="16" r="3"/>
@@ -102,9 +102,9 @@ function scrollToCurrent() {
 .lyrics-container {
   flex: 1;
   overflow-y: auto;
-  padding: 16px 12px;
+  padding: 20px 16px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.06) transparent;
 }
 
 .lyrics-container::-webkit-scrollbar {
@@ -116,30 +116,32 @@ function scrollToCurrent() {
 }
 
 .lyrics-container::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 2px;
 }
 
 .lyric-line {
-  padding: 8px 8px;
-  font-size: 14px;
+  padding: 6px 10px;
+  font-size: 13px;
   color: var(--text-tertiary);
-  transition: all 0.3s ease;
-  line-height: 1.6;
-  border-radius: 4px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: 1.7;
+  border-radius: 6px;
   text-align: center;
+  font-weight: 400;
 }
 
 .lyric-line.past {
   color: var(--text-tertiary);
-  opacity: 0.7;
+  opacity: 0.4;
 }
 
 .lyric-line.active {
   color: var(--accent);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   background: var(--accent-bg);
+  transform: scale(1.02);
 }
 
 .lyrics-loading {
@@ -148,15 +150,15 @@ function scrollToCurrent() {
   align-items: center;
   justify-content: center;
   height: 100%;
-  gap: 8px;
-  color: var(--text-secondary);
-  font-size: 12px;
+  gap: 10px;
+  color: var(--text-tertiary);
+  font-size: 11px;
 }
 
 .spinner {
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--border);
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.06);
   border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -172,18 +174,19 @@ function scrollToCurrent() {
   align-items: center;
   justify-content: center;
   height: 100%;
-  opacity: 0.3;
+  gap: 10px;
 }
 
 .empty-icon svg {
-  width: 48px;
-  height: 48px;
-  margin-bottom: 12px;
+  width: 40px;
+  height: 40px;
   color: var(--text-tertiary);
+  opacity: 0.2;
 }
 
 .empty-text {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-tertiary);
+  opacity: 0.5;
 }
 </style>

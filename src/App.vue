@@ -351,9 +351,16 @@ onUnmounted(() => {
   <div class="app-container">
     <TitleBar :theme-name="theme.currentThemeName.value" @toggle-theme="theme.toggleTheme" />
     <div class="main-content">
-      <div v-show="isDragging" class="drop-overlay">
-        <div class="drop-text">Drop audio files here</div>
-      </div>
+      <Transition name="drop">
+        <div v-show="isDragging" class="drop-overlay">
+          <div class="drop-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32">
+              <path d="M12 3v12M8 11l4 4 4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="drop-text">Drop audio files here</div>
+          </div>
+        </div>
+      </Transition>
       <div class="left-panel">
         <SongInfo :key="playerStore.currentTrack?.id ?? 'empty'" />
         <div class="controls-row"><PlayerControls /></div>
@@ -362,22 +369,26 @@ onUnmounted(() => {
         <LyricsDisplay />
         <div class="eq-toggle-row">
           <button class="eq-show-btn" @click="eq.toggleVisible()">
-            {{ eqVisible ? 'Hide EQ' : 'Show EQ' }}
+            {{ eqVisible ? '▾ Hide EQ' : '▸ EQ' }}
           </button>
           <button class="eq-show-btn" @click="showOnline = !showOnline">
-            {{ showOnline ? 'Hide Hot' : 'Show Hot' }}
+            {{ showOnline ? '▾ Hide Hot' : '▸ Hot Music' }}
           </button>
         </div>
-        <EqPanel
-          v-show="eqVisible"
-          :eq-bands="eqBands"
-          :eq-enabled="eqEnabled"
-          @band-change="(i, g) => eq.setBandGain(i, g)"
-          @toggle="(v) => eq.setEnabled(v)"
-          @reset="() => eq.reset()"
-          @preset="(n) => eq.setPreset(n)"
-        />
-        <OnlineMusic v-show="showOnline" @song-downloaded="onSongDownloaded" />
+        <Transition name="expand">
+          <EqPanel
+            v-show="eqVisible"
+            :eq-bands="eqBands"
+            :eq-enabled="eqEnabled"
+            @band-change="(i, g) => eq.setBandGain(i, g)"
+            @toggle="(v) => eq.setEnabled(v)"
+            @reset="() => eq.reset()"
+            @preset="(n) => eq.setPreset(n)"
+          />
+        </Transition>
+        <Transition name="expand">
+          <OnlineMusic v-show="showOnline" @song-downloaded="onSongDownloaded" />
+        </Transition>
       </div>
       <div class="divider"></div>
       <PlaylistPanel @add-files="openFilePicker" @remove-track="handleRemoveTrack" />
@@ -387,56 +398,29 @@ onUnmounted(() => {
 </template>
 
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: transparent; overflow: hidden; user-select: none;
-}
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
-.app-container {
-  width: 100vw; height: 100vh;
-  background: var(--bg-main);
-  display: flex; flex-direction: column; color: var(--text-primary);
-}
-.main-content { flex: 1; display: flex; position: relative; overflow: hidden; }
-.left-panel { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: visible; }
-.controls-row { display: flex; justify-content: center; padding: 4px 0; }
-.divider { width: 1px; background: var(--border); margin: 12px 0; }
-.panel { background: var(--bg-panel); border-radius: 8px; }
-.drop-overlay {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--bg-main);
-  border: 2px dashed var(--accent);
-  border-radius: 12px; margin: 12px; z-index: 100;
-  pointer-events: none;
-  opacity: 0.92;
-}
-.drop-text { font-size: 1.3rem; color: var(--accent); font-weight: 600; }
-
-.eq-toggle-row {
-  display: flex;
-  gap: 6px;
-  justify-content: center;
-  padding: 4px 0;
+/* Drop overlay animation */
+.drop-enter-active,
+.drop-leave-active {
+  transition: opacity 0.2s ease;
 }
 
-.eq-show-btn {
-  padding: 4px 16px;
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  color: var(--text-secondary);
-  font-size: 11px;
-  cursor: pointer;
-  transition: all 0.15s;
+.drop-enter-from,
+.drop-leave-to {
+  opacity: 0;
 }
 
-.eq-show-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-primary);
+/* Expand animation for panels */
+.expand-enter-active {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.expand-leave-active {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.expand-enter-from,
+.expand-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
 }
 </style>
