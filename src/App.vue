@@ -377,7 +377,7 @@ onUnmounted(() => {
         </div>
         <Transition name="expand">
           <EqPanel
-            v-show="eqVisible"
+            v-if="eqVisible"
             :eq-bands="eqBands"
             :eq-enabled="eqEnabled"
             @band-change="(i, g) => eq.setBandGain(i, g)"
@@ -387,7 +387,7 @@ onUnmounted(() => {
           />
         </Transition>
         <Transition name="expand">
-          <OnlineMusic v-show="showOnline" @song-downloaded="onSongDownloaded" />
+          <OnlineMusic v-if="showOnline" @song-downloaded="onSongDownloaded" />
         </Transition>
       </div>
       <div class="divider"></div>

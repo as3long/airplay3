@@ -127,6 +127,14 @@ body {
   letter-spacing: 0.02em;
 }
 
+.drop-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+}
+
 /* ── EQ Toggle Row ── */
 .eq-toggle-row {
   display: flex;

@@ -66,7 +66,10 @@ function selectPreset(p: typeof presets[0]) {
         </span>
         <div class="band-slider-wrap">
           <div class="slider-track-vertical">
-            <div class="slider-fill-vertical" :style="{ height: ((eqBands[index] + 12) / 24 * 100) + '%' }"></div>
+            <div class="slider-fill-vertical" :style="{
+              top: (eqBands[index] >= 0 ? 50 : 50 + ((eqBands[index] / 12) * 50)) + '%',
+              height: (Math.abs(eqBands[index]) / 12 * 50) + '%'
+            }"></div>
           </div>
           <input
             type="range"
@@ -217,12 +220,11 @@ function selectPreset(p: typeof presets[0]) {
 
 .slider-fill-vertical {
   position: absolute;
-  bottom: 0;
   width: 100%;
   background: var(--accent);
   border-radius: 2px;
   opacity: 0.3;
-  transition: height 0.1s ease;
+  transition: top 0.1s ease, height 0.1s ease;
 }
 
 .eq-slider {

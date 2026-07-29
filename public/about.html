@@ -166,7 +166,7 @@
     ];
     document.getElementById('list').innerHTML = data.map(d =>
       `<div class="item"><div class="name"><a href="${d[1]}" target="_blank">${d[0]}</a><span class="license">${d[2]}</span></div><div class="detail">${d[3]}</div></div>`
-    ).join();
+    ).join('');
   </script>
 </body>
 </html>
